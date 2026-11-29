@@ -15,16 +15,16 @@
 {% unless site.github.is_user_page %}<br><a href="{{ site.github.repository_url }}" aria-label="View this page on GitHub"><span style="color:Text">GitHub</span>&nbsp;&#9679;<!-- {% octicon mark-github height:16 fill:currentColor %} --></a>{% endunless %}
 </nav>{% endif %}
 
-{% if site.github.is_user_page %}<p align="center"><img src="{{ site.github.owner_gravatar_url }}" height="148"></p>
-
-<center>
-<pre aria-label="Ed's Website">
-        ▄ ▄                    ▄         ▄ ▄       
-█▀▀█ █▀▀█ ▀ █▀▀▀  █  █  █ █▀▀█ █▀▀█ █▀▀▀ ▄ █▄▄ █▀▀█
-█▀▀▀ █  █   ▀▀▀█  █  █  █ █▀▀▀ █  █ ▀▀▀█ █ █   █▀▀▀
-▀▀▀▀ ▀▀▀▀   ▀▀▀▀  ▀▀▀ ▀▀  ▀▀▀▀ ▀▀▀▀ ▀▀▀▀ ▀ ▀▀▀ ▀▀▀▀
-</pre>
-</center>
+<!-- {% if site.github.is_user_page %}<p align="center"><img src="{{ site.github.owner_gravatar_url }}" height="148"></p> -->
+<!---->
+<!-- <center> -->
+<!-- <pre aria-label="Ed's Website"> -->
+<!--         ▄ ▄                    ▄         ▄ ▄        -->
+<!-- █▀▀█ █▀▀█ ▀ █▀▀▀  █  █  █ █▀▀█ █▀▀█ █▀▀▀ ▄ █▄▄ █▀▀█ -->
+<!-- █▀▀▀ █  █   ▀▀▀█  █  █  █ █▀▀▀ █  █ ▀▀▀█ █ █   █▀▀▀ -->
+<!-- ▀▀▀▀ ▀▀▀▀   ▀▀▀▀  ▀▀▀ ▀▀  ▀▀▀▀ ▀▀▀▀ ▀▀▀▀ ▀ ▀▀▀ ▀▀▀▀ -->
+<!-- </pre> -->
+<!-- </center> -->
 
 <h1 align="center"><font face="ui-sans-serif,sans-serif">{% if page.title %}{{page.title}}{% else %}{{site.title}}{% endif %}</font></h1>{% endif %}
 
@@ -40,16 +40,17 @@
 <hr size="0.5px">
 <section>
 {% if profile.company %}{% octicon organization height:16 aria-label:"Company: " fill:currentcolor %}&nbsp;{{ profile.company }} {% endif %}
-<!-- {% if site.twitter.username %}<a href="https://twitter.com/{{site.twitter.username}}">@{{site.twitter.username}}</a>{% endif %} -->
-{% if site.author.bluesky %}<a href="https://bsky.app/profile/{{site.author.bluesky}}">@{{site.author.bluesky}}</a>{% endif %}
+<!-- {% if site.author.bluesky %}<a href="https://bsky.app/profile/{{site.author.bluesky}}">@{{site.author.bluesky}}</a>{% endif %} -->
+<table width="100%"><tr>
 {% for link in site.social.links %}
-{% assign domain = link | slice: 8, 7 %}
-{% case domain %}
-  {% when "twitter" %}
-    <a href="{{ link }}">@{{ link | remove: "https://twitter.com/" }}</a>
-  {% else %}
-{% endcase %}
+<td align="center">
+  <a href="{{ link }}">
+    {{ link | remove: "https://" | remove: "www." | split: "." | first | replace: "bsky", "bluesky" | capitalize | replace: "Github", "GitHub" }}
+    <span class="print-only">({{ link | split: "/" | last | remove: "@" | prepend: "@" }})</span>
+  </a>
+</td>
 {% endfor %}
+</tr></table>
 </section>
 {% endif %}
 

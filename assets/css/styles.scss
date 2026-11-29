@@ -26,6 +26,12 @@
   quotes: "“" "”"
 }
 
+@media not print {
+  .print-only {
+    display: none;
+  }
+}
+
 html, body, body >:first-child {
   margin:0;
   padding:0
@@ -148,6 +154,7 @@ table {
     padding: .5rem;
     ignore-white-space: nowrap;
     & + th, & + td { border-left-style: solid }
+    a { display: block }
   }
 }
 
@@ -183,6 +190,6 @@ blink { animation: blink 2s linear infinite }
   to { visibility: visible }
 }
 
-/*[accesskey]:before{content:'['attr(accesskey)']';font-family:monospace;margin-inline-end:.5ch}*/
+// [accesskey]:before{content:'['attr(accesskey)']';font-family:monospace;margin-inline-end:.5ch}
 
 nav summary{text-align:left}nav summary::-webkit-details-marker{display:none}nav summary::after{content:' +';float:right}nav [open] summary::after{content:' -';float:right}

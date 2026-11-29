@@ -68,6 +68,8 @@ i, cite, em, var, address, dfn { font-family: ui-serif, serif }
 tt, code, kbd, samp, pre, xmp, plaintext, listing {
   color: var(--purple);
   font-family: 'Fira Code', ui-monospace, monospace;
+  max-width: 100vw;
+  overflow-wrap: anywhere;
 }
 
 :not(center) > pre {

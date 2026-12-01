@@ -15,8 +15,9 @@
 {% unless site.github.is_user_page %}<br><a href="{{ site.github.repository_url }}" aria-label="View this page on GitHub"><span style="color:Text">GitHub</span>&nbsp;&#9679;<!-- {% octicon mark-github height:16 fill:currentColor %} --></a>{% endunless %}
 </nav>{% endif %}
 
-<!-- {% if site.github.is_user_page %}<p align="center"><img src="{{ site.github.owner_gravatar_url }}" height="148"></p> -->
-<!---->
+{% if site.github.is_user_page %}
+<!-- <p align="center"><img src="{{ site.github.owner_gravatar_url }}" height="148"></p> -->
+
 <!-- <center> -->
 <!-- <pre aria-label="Ed's Website"> -->
 <!--         ▄ ▄                    ▄         ▄ ▄        -->
@@ -26,7 +27,8 @@
 <!-- </pre> -->
 <!-- </center> -->
 
-<h1 align="center"><font face="ui-sans-serif,sans-serif">{% if page.title %}{{page.title}}{% else %}{{site.title}}{% endif %}</font></h1>{% endif %}
+<h1 align="center"><font face="ui-sans-serif,sans-serif">{% if page.title %}{{page.title}}{% else %}{{site.title}}{% endif %}</font></h1>
+{% endif %}
 
 {{content}}
 

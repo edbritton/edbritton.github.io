@@ -20,7 +20,8 @@ social:
   name: Ed Britton
   links:
     - https://github.com/edbritton
-    - https://www.printables.com/@edbritton
+    - https://printables.com/@edbritton
+    - https://youtube.com/@edbritton
 
 include: [".well-known"]
 

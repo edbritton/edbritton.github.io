@@ -16,6 +16,22 @@
 </nav>{% endif %}
 
 {% if site.github.is_user_page %}
+<nav>
+{% if profile.company %}{% octicon organization height:16 aria-label:"Company: " fill:currentcolor %}&nbsp;{{ profile.company }} {% endif %}
+{% for link in site.social.links %}
+{% if forloop.first %}<strong></strong>{% endif %}
+  <a href="{{ link }}" target="_blank">
+    {{ link | remove: "https://" | remove: "www." | split: "." | first | replace: "bsky", "bluesky" | capitalize | replace: "Github", "Code" | replace: "Printables", "Designs" | replace: "Youtube", "Teasers" }}
+    <span class="print-only">({{ link | split: "/" | last | remove: "@" | prepend: "@" }})</span>
+  </a>
+{% endfor %}
+</nav>
+{% endif %}
+
+
+{% if site.github.is_user_page %}
+<p align="center"><img src="https://unavatar.io/bluesky/edbritton.com" height="148" class="profile"/></p>
+<!-- <p align="center"><img src="{{ site.social.links[2] | remove: "www." | replace: "bsky.app/profile", "unavatar.io/bluesky" }}" height="148" style="border-radius:50%;float:right"/></p> -->
 <!-- <p align="center"><img src="{{ site.github.owner_gravatar_url }}" height="148"></p> -->
 
 <!-- <center> -->
@@ -38,26 +54,20 @@
 {% endunless %}{% endfor %}
 </nav -->
 
-{% if site.github.is_user_page %}
-<hr size="0.5px">
-<section>
-{% if profile.company %}{% octicon organization height:16 aria-label:"Company: " fill:currentcolor %}&nbsp;{{ profile.company }} {% endif %}
-<!-- {% if site.author.bluesky %}<a href="https://bsky.app/profile/{{site.author.bluesky}}">@{{site.author.bluesky}}</a>{% endif %} -->
-<table width="100%"><tr>
-{% for link in site.social.links %}
-<td align="center">
-  <a href="{{ link }}">
-    {{ link | remove: "https://" | remove: "www." | split: "." | first | replace: "bsky", "bluesky" | capitalize | replace: "Github", "GitHub" }}
-    <span class="print-only">({{ link | split: "/" | last | remove: "@" | prepend: "@" }})</span>
-  </a>
-</td>
-{% endfor %}
-</tr></table>
-</section>
-{% endif %}
-
 </body>
 
-<!--
-[{{page.url}},{{page.date}},{{page.id}},{{page.categories}},{{page.collection}},{{page.tags}},{{page.dir}},{{page.name}},{{page.path}},{{page.layout}}]
--->
+<!-- pre>
+Debug:
+{
+  "page.url": "{{page.url}}",
+  "page.date": "{{page.date}}",
+  "page.id": "{{page.id}}",
+  "page.categories": "{{page.categories}}",
+  "page.collection": "{{page.collection}}",
+  "page.tags": "{{page.tags}}",
+  "page.dir": "{{page.dir}}"
+  "page.name": "{{page.name}}",
+  "page.path": "{{page.path}}",
+  "page.layout": "{{page.layout}}"
+}
+</pre -->

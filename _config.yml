@@ -19,9 +19,9 @@ twitter:
 social:
   name: Ed Britton
   links:
+    - https://youtube.com/@edbritton
     - https://github.com/edbritton
     - https://printables.com/@edbritton
-    - https://youtube.com/@edbritton
 
 include: [".well-known"]
 
